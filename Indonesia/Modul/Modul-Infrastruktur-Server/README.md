@@ -1,6 +1,16 @@
 # Modul: Infrastruktur Server dan Deployment
 
-Modul ini mengenalkan sistem operasi server, web server, container, dan cara publikasi. Mulai dari mesin virtual lokal; jangan mengubah server bersama atau membuka layanan ke internet tanpa izin pengelola.
+> **Estimasi waktu belajar:** ~6–8 jam
+> **Prasyarat:** Disarankan sudah membaca [Prasyarat 2: Dasar Jaringan Internet](../Modul-Prasyarat/2-Dasar-Jaringan-Internet/README.md).
+
+Modul ini mengenalkan sistem operasi server, web server (*static* & *reverse proxy*), container, dan cara publikasi. Mulai dari mesin virtual lokal; jangan mengubah server bersama atau membuka layanan ke internet tanpa izin pengelola.
+
+## Capaian Pembelajaran
+
+- Mengelola pengguna, izin berkas, proses, dan layanan dasar pada Linux Ubuntu Server.
+- Mengonfigurasi Nginx untuk menyajikan berkas statis sekaligus bertindak sebagai *reverse proxy* ke API backend.
+- Membungkus aplikasi ke dalam container Docker dan memahami orkestrasi multi-container dengan Docker Compose.
+- Membandingkan strategi deployment (VPS, Vercel, Docker) serta menyusun *runbook* operasional dan *rollback*.
 
 ## Teori Dasar
 

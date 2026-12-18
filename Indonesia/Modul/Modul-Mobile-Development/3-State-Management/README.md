@@ -1,10 +1,24 @@
 # Modul Mobile 3: State Management
 
-State management adalah cara aplikasi menyimpan dan membagikan data yang dapat berubah. Kita mulai dengan state lokal Flutter, lalu mengenali kapan state perlu dibagikan lebih luas.
+> **Estimasi waktu belajar:** ~2 jam
+
+State management adalah cara aplikasi menyimpan dan membagikan data yang dapat berubah. Modul ini menyediakan contoh untuk **Flutter** ([main.dart](./main.dart)) dan **React Native** ([App.js](./App.js)) agar peserta dapat melanjutkan sesuai jalur pilihan masing-masing.
 
 ## Teori Dasar
 
-State mirip papan skor: nilainya berubah setelah suatu aksi dan layar perlu menampilkan angka terbaru. `StatefulWidget` menyediakan objek `State`; `setState` memberi tahu Flutter agar membangun ulang tampilan yang bergantung pada data tersebut. Untuk nilai yang hanya digunakan satu widget, state lokal sering cukup. Jika banyak layar berbagi data, pola seperti `ChangeNotifier`, Provider, atau solusi lain dapat membantu.
+State mirip papan skor: nilainya berubah setelah suatu aksi dan layar perlu menampilkan angka terbaru.
+
+### Jalur Flutter (`main.dart`)
+`StatefulWidget` menyediakan objek `State`; `setState` memberi tahu Flutter agar membangun ulang tampilan yang bergantung pada data tersebut. Untuk nilai yang hanya digunakan satu widget, state lokal sering cukup. Jika banyak layar berbagi data, pola seperti `ChangeNotifier`, Provider, atau Riverpod dapat membantu.
+
+### Jalur React Native (`App.js`)
+Di React Native, state lokal dikelola dengan *hook* `useState(nilaiAwal)`:
+```jsx
+const [count, setCount] = useState(0);
+// Memperbarui state berdasarkan nilai sebelumnya agar aman terhadap render beruntun:
+setCount((prev) => prev + 1);
+```
+Jika banyak layar perlu berbagi state, React Native dapat menggunakan **React Context** atau pustaka seperti **Zustand** / **Redux Toolkit**.
 
 ```dart
 int count = 0;

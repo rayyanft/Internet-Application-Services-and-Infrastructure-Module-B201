@@ -1,81 +1,71 @@
 # Web Development Module
 
-This module introduces how a web application is divided into browser interfaces, server-side logic, APIs, and persistent data. The topics are grouped by responsibility so it is easier to find a starting point and understand how the parts fit together.
+> **Estimated study time:** ~20–28 hours (flexible / *self-paced*)
+> **Prerequisites:** Recommended to read [Prerequisite Module](../Module-Prerequisites/README.md) (Git & Internet Networking Basics).
+
+This module introduces how modern web applications separate responsibilities into browser interfaces (**Frontend**), server logic (**Backend**), data communication (**API**), and persistent storage (**Database**). Submodules are numbered so beginners can follow a clear sequence from scratch.
+
+## Learning Outcomes
+
+After completing this module, learners can:
+- build semantic, responsive, and interactive web pages using HTML, CSS, and JavaScript;
+- use Tailwind CSS and React.js to compose reusable UI components;
+- build a simple backend service with Node.js & Express and understand HTTP/REST APIs;
+- design basic SQL tables and connect Frontend, Backend, and Database end-to-end.
+
+## Web Application Architecture
+
+```mermaid
+flowchart LR
+    U["User (Browser)"] -->|"1. Opens page"| FE["Frontend (HTML, CSS, JS / React)"]
+    FE -->|"2. HTTP Request (fetch / JSON)"| API["Backend & API (Node.js + Express)"]
+    API -->|"3. SQL Query"| DB[("Database (SQLite / PostgreSQL / MySQL)")]
+    DB -->|"4. Rows"| API
+    API -->|"5. HTTP Response (JSON + Status)"| FE
+```
 
 ## Folder Guide
 
 ```text
 Module-Web-Development/
-├── Backend/
-│   ├── API/
-│   ├── Backend/
-│   ├── JavaScript/
-│   └── Node.js/
 ├── Frontend/
-│   ├── CSS/
-│   ├── Frontend/
-│   ├── HTML/
-│   ├── React.js/
-│   └── TailwindCSS/
+│   ├── 1-HTML/               # Structure & semantic markup
+│   ├── 2-CSS/                # Styling & responsive layouts
+│   ├── 3-JavaScript/         # Browser JavaScript fundamentals
+│   ├── 4-DOM-Interactivity/  # Forms, filtering & safe DOM manipulation
+│   ├── 5-TailwindCSS/        # Utility-first CSS
+│   └── 6-React.js/           # Component-based UI
+├── Backend/
+│   ├── 1-Node.js/            # Server-side JavaScript runtime
+│   ├── 2-Express-Server/     # Express HTTP routing
+│   ├── 3-API/                # HTTP, fetch, REST, FastAPI, GraphQL, SOAP
+│   └── 4-Fullstack-Integration/ # Connecting Frontend + CORS + Express + SQLite
 └── Database/
-    ├── Firebase/
+    ├── README.md             # SQL & SQLite fundamentals (start here)
+    ├── schema.sql            # Sample schema & queries
     ├── MySQL/
     ├── PostgreSQL/
     ├── Supabase/
-    └── schema.sql
+    └── Firebase/
 ```
 
-### Backend
-
-The backend runs application rules and handles requests away from the user's browser. [API](./Backend/API/README.md) covers client-server communication and API styles; [Backend](./Backend/Backend/README.md) introduces server routes; [JavaScript](./Backend/JavaScript/README.md) teaches the language used in browser and server environments; [Node.js](./Backend/Node.js/README.md) runs JavaScript outside the browser.
-
 ### Frontend
+Runs inside the user's browser. See [Frontend README](./Frontend/README.md) for the ordered track from [1-HTML](./Frontend/1-HTML/README.md) to [6-React.js](./Frontend/6-React.js/README.md).
 
-The frontend is the part rendered and used in the browser. [HTML](./Frontend/HTML/README.md) gives content its structure, [CSS](./Frontend/CSS/README.md) styles and lays it out, [Tailwind CSS](./Frontend/TailwindCSS/README.md) provides utility classes, [React.js](./Frontend/React.js/README.md) builds interfaces from components, and [Frontend](./Frontend/Frontend/README.md) brings browser-side concepts together.
+### Backend
+Executes application rules and handles requests outside the browser. See [Backend README](./Backend/README.md) for the track from [1-Node.js](./Backend/1-Node.js/README.md) through [4-Fullstack-Integration](./Backend/4-Fullstack-Integration/README.md).
 
 ### Database
+Stores and retrieves persistent data. Start with [SQL and SQLite fundamentals](./Database/README.md), then compare [MySQL](./Database/MySQL/README.md), [PostgreSQL](./Database/PostgreSQL/README.md), [Supabase](./Database/Supabase/README.md), and [Firebase](./Database/Firebase/README.md).
 
-Databases store and retrieve application data. Start with [SQL and SQLite fundamentals](./Database/README.md), then compare [MySQL](./Database/MySQL/README.md), [PostgreSQL](./Database/PostgreSQL/README.md), [Supabase](./Database/Supabase/README.md), and [Firebase](./Database/Firebase/README.md).
+## Suggested Learning Path
 
-## Suggested Learning Order
-
-1. Learn HTML, CSS, and JavaScript in the Frontend section.
-2. Build a small responsive page; then explore React.js and Tailwind CSS as needed.
-3. Learn server-side JavaScript and Node.js, then follow the Backend module.
-4. Study HTTP and the API options before connecting a frontend to a backend.
-5. Learn relational data and SQL, then choose a database based on the project's requirements.
-6. Build a small end-to-end project and document how its browser, API, server, and data store communicate.
-
-## Tech Stack & Roadmap: Static vs. Dynamic Websites
-
-To provide a practical overview of how the modules above are combined, here are the differences in the development paths (*roadmap*) and technologies (*tech stack*) used to build the two main types of websites:
-
-### 1. Static Website
-A static website displays the exact same content to every visitor. It is highly suitable for a Personal Portfolio, Landing Page, or Company Profile.
-*   **Tech Stack (Frontend Only):** 
-    *   **Basics:** HTML, CSS, JavaScript.
-    *   **Rapid Styling:** Tailwind CSS.
-    *   **Hosting:** GitHub Pages or Vercel.
-*   **Development Roadmap:**
-    1. Structure the information and text framework using **HTML**.
-    2. Beautify the layout and ensure mobile responsiveness using **CSS** or **Tailwind CSS**.
-    3. Add light interactions (*scroll* effects, *hover* animations, *toggle menus*) using basic **JavaScript**.
-    4. *Deploy* (Release) directly to the internet via **GitHub Pages** or **Vercel**.
-
-### 2. Dynamic Website
-A dynamic website loads data that changes based on user logins, interactions, or a database. It is suitable for a Hospital Management System, E-Commerce, or an Inventory Dashboard.
-*   **Tech Stack (Full-Stack):**
-    *   **Frontend:** React.js, Tailwind CSS.
-    *   **Backend:** Node.js, Express.js (as an API provider).
-    *   **Database:** PostgreSQL / MySQL, or BaaS (*Backend-as-a-Service*) like Supabase / Firebase.
-    *   **Hosting:** Vercel (for Frontend) & Render / Railway (for Backend & Database).
-*   **Development Roadmap:**
-    1. Build the user interface and interactive components using **React.js** and **Tailwind CSS**.
-    2. Design the data storage structure (*schema*) within the **Database**.
-    3. Build the server logic and provide **API** routes using **Node.js**.
-    4. *Fetch* (retrieve) data from the API into React.js so that server data is displayed in the user's browser.
-    5. *Deploy* the Frontend and Backend separately so the system can be accessed publicly.
+1. Master browser foundations in **Frontend**: `1-HTML` → `2-CSS` → `3-JavaScript` → `4-DOM-Interactivity`.
+2. Add modern tooling as needed: `5-TailwindCSS` and `6-React.js`.
+3. Move to the server side in **Backend**: `1-Node.js` → `2-Express-Server` → `3-API`.
+4. Study relational storage in **Database** (`README.md` + `schema.sql`), then compare database options.
+5. Connect all layers in [Backend/4-Fullstack-Integration](./Backend/4-Fullstack-Integration/README.md) before starting the [Practice Project](../../Practice-Project/README.md).
 
 ---
 
-The groups describe responsibilities, not rigid boundaries. JavaScript, for example, runs in both browsers and Node.js. Folder readmes explain each topic's focus, differences, and when to use it. Use fictional data in exercises and never commit credentials or private keys.
+> **Security Note:** Use mock data during practice and never commit credentials, API keys, or private keys to Git.

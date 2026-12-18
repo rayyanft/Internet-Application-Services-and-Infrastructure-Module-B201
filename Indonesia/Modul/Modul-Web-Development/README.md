@@ -1,81 +1,90 @@
 # Modul Web Development
 
-Modul ini mengenalkan pembagian aplikasi web menjadi antarmuka browser, logika server, API, dan penyimpanan data. Materi dikelompokkan berdasarkan tanggung jawab agar mudah menemukan titik awal serta memahami hubungan antarbagian.
+> **Estimasi waktu belajar:** ~20–28 jam (fleksibel / *self-paced*)
+> **Prasyarat:** Disarankan sudah membaca [Modul Prasyarat](../Modul-Prasyarat/README.md) (Git dasar & Dasar Jaringan Internet).
+
+Modul ini mengenalkan pembagian aplikasi web menjadi antarmuka browser (**Frontend**), logika server (**Backend**), komunikasi data (**API**), dan penyimpanan (**Database**). Materi disusun berurutan dengan nomor agar peserta yang belajar dari nol dapat mengikuti alur secara bertahap.
+
+## Capaian Pembelajaran
+
+Setelah menyelesaikan modul ini, peserta mampu:
+- membangun halaman web semantik, responsif, dan interaktif dengan HTML, CSS, dan JavaScript;
+- menggunakan Tailwind CSS dan React.js untuk menyusun antarmuka berbasis komponen;
+- membuat layanan backend sederhana dengan Node.js & Express serta memahami komunikasi HTTP/REST API;
+- merancang skema tabel SQL dasar dan menghubungkan Frontend, Backend, dan Database secara *end-to-end*.
+
+## Arsitektur Aplikasi Web
+
+```mermaid
+flowchart LR
+    U["Pengguna (Browser)"] -->|"1. Membuka halaman"| FE["Frontend (HTML, CSS, JS / React)"]
+    FE -->|"2. HTTP Request (fetch / JSON)"| API["Backend & API (Node.js + Express)"]
+    API -->|"3. Query SQL"| DB[("Database (SQLite / PostgreSQL / MySQL)")]
+    DB -->|"4. Hasil data"| API
+    API -->|"5. HTTP Response (JSON + Status)"| FE
+```
 
 ## Panduan Folder
 
 ```text
 Modul-Web-Development/
-├── Backend/
-│   ├── API/
-│   ├── Backend/
-│   ├── JavaScript/
-│   └── Node.js/
 ├── Frontend/
-│   ├── CSS/
-│   ├── Frontend/
-│   ├── HTML/
-│   ├── React.js/
-│   └── TailwindCSS/
+│   ├── 1-HTML/               # Struktur & semantik halaman
+│   ├── 2-CSS/                # Styling & layout responsif
+│   ├── 3-JavaScript/         # Dasar JavaScript di browser
+│   ├── 4-DOM-Interactivity/  # Praktik form, filter, & manipulasi DOM
+│   ├── 5-TailwindCSS/        # Utility-first CSS
+│   └── 6-React.js/           # Antarmuka berbasis komponen
+├── Backend/
+│   ├── 1-Node.js/            # Runtime JavaScript di luar browser
+│   ├── 2-Express-Server/     # Routing server HTTP dengan Express
+│   ├── 3-API/                # HTTP, fetch, REST, FastAPI, GraphQL, SOAP
+│   └── 4-Integrasi-Fullstack/# Menghubungkan Frontend + CORS + Express + SQLite
 └── Database/
-    ├── Firebase/
+    ├── README.md             # Dasar SQL & SQLite (mulai dari sini)
+    ├── schema.sql            # Contoh skema & query latihan
     ├── MySQL/
     ├── PostgreSQL/
     ├── Supabase/
-    └── schema.sql
+    └── Firebase/
 ```
 
-### Backend
-
-Backend menjalankan aturan aplikasi dan menangani request di luar browser pengguna. [API](./Backend/API/README.md) membahas komunikasi client-server dan gaya API; [Backend](./Backend/Backend/README.md) mengenalkan route server; [JavaScript](./Backend/JavaScript/README.md) mengajarkan bahasa yang digunakan pada browser maupun server; [Node.js](./Backend/Node.js/README.md) menjalankan JavaScript di luar browser.
-
 ### Frontend
+Bagian yang ditampilkan dan digunakan melalui browser. Lihat [README Frontend](./Frontend/README.md) untuk urutan lengkap dari [1-HTML](./Frontend/1-HTML/README.md) hingga [6-React.js](./Frontend/6-React.js/README.md).
 
-Frontend adalah bagian yang ditampilkan dan digunakan melalui browser. [HTML](./Frontend/HTML/README.md) menyusun struktur konten, [CSS](./Frontend/CSS/README.md) mengatur gaya dan tata letak, [Tailwind CSS](./Frontend/TailwindCSS/README.md) menyediakan utility class, [React.js](./Frontend/React.js/README.md) membangun antarmuka dari komponen, dan [Frontend](./Frontend/Frontend/README.md) menggabungkan konsep sisi browser.
+### Backend
+Bagian yang menjalankan aturan aplikasi dan menangani request di luar browser pengguna. Lihat [README Backend](./Backend/README.md) untuk urutan dari [1-Node.js](./Backend/1-Node.js/README.md) sampai [4-Integrasi-Fullstack](./Backend/4-Integrasi-Fullstack/README.md).
 
 ### Database
-
-Database menyimpan dan mengambil data aplikasi. Mulai dari [dasar SQL dan SQLite](./Database/README.md), lalu bandingkan [MySQL](./Database/MySQL/README.md), [PostgreSQL](./Database/PostgreSQL/README.md), [Supabase](./Database/Supabase/README.md), dan [Firebase](./Database/Firebase/README.md).
+Bagian yang menyimpan dan mengambil data aplikasi secara persisten. Mulai dari [dasar SQL dan SQLite](./Database/README.md), lalu bandingkan [MySQL](./Database/MySQL/README.md), [PostgreSQL](./Database/PostgreSQL/README.md), [Supabase](./Database/Supabase/README.md), dan [Firebase](./Database/Firebase/README.md).
 
 ## Urutan Belajar yang Disarankan
 
-1. Pelajari HTML, CSS, dan JavaScript pada bagian Frontend.
-2. Buat halaman kecil yang responsif; kemudian pelajari React.js dan Tailwind CSS sesuai kebutuhan.
-3. Pelajari JavaScript sisi server dan Node.js, lalu lanjutkan ke modul Backend.
-4. Pelajari HTTP dan pilihan API sebelum menghubungkan frontend dengan backend.
-5. Pelajari data relasional dan SQL, lalu pilih database sesuai kebutuhan proyek.
-6. Buat proyek kecil dari awal hingga akhir dan dokumentasikan komunikasi browser, API, server, dan penyimpanan data.
+1. Kuasai fondasi browser di **Frontend**: `1-HTML` → `2-CSS` → `3-JavaScript` → `4-DOM-Interactivity`.
+2. Lanjutkan ke ekosistem modern (opsional sesuai kebutuhan proyek): `5-TailwindCSS` dan `6-React.js`.
+3. Masuk ke sisi server di **Backend**: `1-Node.js` → `2-Express-Server` → `3-API`.
+4. Pelajari penyimpanan data di **Database** (`README.md` + `schema.sql`), lalu pahami perbandingan database lain.
+5. Satukan semuanya melalui [Backend/4-Integrasi-Fullstack](./Backend/4-Integrasi-Fullstack/README.md) sebelum mengerjakan [Practice Project](../../Practice-Project/README.md).
 
 ## Tech Stack & Roadmap: Website Statis vs Dinamis
 
-Untuk memberikan gambaran praktis tentang bagaimana modul-modul di atas digabungkan, berikut adalah perbedaan jalur pengembangan (*roadmap*) dan teknologi (*tech stack*) untuk membangun dua jenis website utama:
+Untuk memberikan gambaran praktis tentang bagaimana modul-modul di atas digabungkan, berikut perbedaan jalur pengembangan (*roadmap*) dan teknologi (*tech stack*) untuk dua jenis website utama:
 
 ### 1. Website Statis (Static Website)
-Website statis menampilkan konten yang sama persis kepada setiap pengunjung. Sangat cocok untuk *Personal Portfolio*, *Landing Page*, atau Profil Perusahaan.
-*   **Tech Stack (Hanya Frontend):** 
-    *   **Dasar:** HTML, CSS, JavaScript.
-    *   **Styling Cepat:** Tailwind CSS.
-    *   **Hosting:** GitHub Pages atau Vercel.
-*   **Roadmap Pembuatan:**
-    1. Susun kerangka informasi dan teks menggunakan **HTML**.
-    2. Percantik tampilan dan pastikan responsif di HP menggunakan **CSS** atau **Tailwind CSS**.
-    3. Tambahkan interaksi ringan (efek *scroll*, animasi *hover*, *toggle menu*) menggunakan **JavaScript** dasar.
-    4. *Deploy* (Rilis) langsung ke internet melalui **GitHub Pages** atau **Vercel**.
+Menampilkan konten yang sama kepada setiap pengunjung. Cocok untuk *Personal Portfolio*, *Landing Page*, atau Profil Laboratorium sederhana.
+- **Tech Stack (Hanya Frontend):** HTML, CSS, JavaScript (+ opsional Tailwind CSS).
+- **Hosting:** GitHub Pages atau Vercel.
+- **Alur:** Susun struktur dengan **HTML** → tata tampilan responsif dengan **CSS / Tailwind CSS** → tambahkan interaksi ringan dengan **JavaScript** → *deploy* ke **GitHub Pages / Vercel**.
 
 ### 2. Website Dinamis (Dynamic Website)
-Website dinamis memuat data yang berubah-ubah bergantung pada pengguna yang *login*, interaksi, atau basis data. Cocok untuk Sistem Manajemen Rumah Sakit, *E-Commerce*, atau Dashboard Inventaris.
-*   **Tech Stack (Full-Stack):**
-    *   **Frontend:** React.js, Tailwind CSS.
-    *   **Backend:** Node.js, Express.js (sebagai penyedia API).
-    *   **Database:** PostgreSQL / MySQL, atau BaaS (*Backend-as-a-Service*) seperti Supabase / Firebase.
-    *   **Hosting:** Vercel (untuk Frontend) & Render / Railway (untuk Backend & Database).
-*   **Roadmap Pembuatan:**
-    1. Bangun antarmuka dan komponen interaktif menggunakan **React.js** dan **Tailwind CSS**.
-    2. Rancang struktur penyimpanan data (*schema*) di dalam **Database**.
-    3. Bangun logika server dan sediakan rute **API** menggunakan **Node.js**.
-    4. Lakukan *Fetch* (pengambilan data) dari API ke dalam React.js agar data dari server tampil di browser pengguna.
-    5. *Deploy* Frontend dan Backend secara terpisah agar sistem dapat diakses secara publik.
+Memuat data yang berubah-ubah bergantung pada interaksi pengguna atau isi basis data. Cocok untuk Portal Informasi Laboratorium, *E-Commerce*, atau Dashboard Inventaris.
+- **Tech Stack (Full-Stack):**
+  - **Frontend:** HTML/CSS/JS atau React.js + Tailwind CSS.
+  - **Backend:** Node.js + Express.js (penyedia REST API).
+  - **Database:** SQLite (lokal), PostgreSQL / MySQL, atau BaaS seperti Supabase / Firebase.
+  - **Hosting:** Vercel (Frontend) + VPS/Render/Railway/Docker (Backend & Database).
+- **Alur:** Rancang tampilan **Frontend** → rancang skema **Database** → bangun **Backend API** → hubungkan Frontend ke API dengan `fetch` → *deploy* dan uji publik.
 
 ---
 
-Pengelompokan ini menjelaskan tanggung jawab, bukan batasan mutlak. JavaScript, misalnya, berjalan di browser maupun Node.js. README setiap folder menjelaskan fokus, perbedaan, dan kapan teknologi digunakan. Gunakan data fiktif saat latihan dan jangan pernah memasukkan kredensial atau private key ke Git.
+> **Catatan Keamanan:** Gunakan data fiktif saat latihan dan jangan pernah memasukkan kredensial, API key, atau private key ke Git.

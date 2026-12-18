@@ -1,4 +1,4 @@
-# Modul Web 7: Dasar API dan HTTP
+# Backend 3: Dasar API dan HTTP
 
 API web memungkinkan aplikasi bertukar informasi. Frontend mengirim request ke endpoint; server mengembalikan status dan data, sering kali dalam JSON.
 

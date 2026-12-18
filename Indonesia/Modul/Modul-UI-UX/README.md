@@ -1,6 +1,14 @@
 # Modul: Perancangan UI/UX dengan Figma
 
+> **Estimasi waktu belajar:** ~4–6 jam
+
 Selamat datang di modul UI/UX! Sebelum menulis kode, kita akan belajar memahami tujuan pengguna, merancang alur, dan menguji rancangan agar aplikasi tidak hanya menarik, tetapi juga mudah digunakan.
+
+## Capaian Pembelajaran
+
+- Merumuskan masalah pengguna tanpa langsung melompat ke fitur.
+- Menyusun *user flow*, *wireframe*, dan prototipe interaktif dengan komponen serta *Auto Layout* di Figma.
+- Melakukan uji kegunaan (*usability testing*) sederhana dan mendokumentasikan perbaikannya.
 
 ## Teori Dasar
 

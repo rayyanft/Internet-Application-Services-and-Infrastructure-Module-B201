@@ -1,4 +1,4 @@
-# Modul Web 4: Dasar JavaScript untuk Browser
+# Frontend 3: Dasar JavaScript untuk Browser
 
 JavaScript menambahkan perilaku pada halaman web. HTML menyusun konten, CSS menata tampilannya, sedangkan JavaScript merespons tindakan pengguna dan memperbarui DOM.
 

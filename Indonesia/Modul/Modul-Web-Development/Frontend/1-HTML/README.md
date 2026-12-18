@@ -1,4 +1,4 @@
-# Modul Web 1: HTML — Struktur, Konten, dan Semantik
+# Frontend 1: HTML — Struktur, Konten, dan Semantik
 
 HTML (*HyperText Markup Language*) menjelaskan struktur dan makna konten web. Browser membaca elemen HTML lalu membentuk DOM (*Document Object Model*); CSS mengatur tampilannya dan JavaScript dapat mengubah atau menanggapi interaksi. HTML sendiri bukan bahasa untuk perhitungan atau logika program.
 

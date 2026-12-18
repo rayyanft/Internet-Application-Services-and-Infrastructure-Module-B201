@@ -1,4 +1,4 @@
-# Modul Web 6: Pengenalan React.js
+# Frontend 6: Pengenalan React.js
 
 React adalah pustaka JavaScript untuk membangun antarmuka dari komponen. Daripada menulis satu halaman panjang, kita menyusun bagian kecil yang dapat diuji dan digunakan kembali.
 

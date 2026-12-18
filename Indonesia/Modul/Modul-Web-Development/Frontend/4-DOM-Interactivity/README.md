@@ -1,4 +1,4 @@
-# Modul Web Tambahan: Dasar Frontend
+# Frontend 4: Interaktivitas DOM, Form, dan Pencarian
 
 Frontend adalah bagian aplikasi yang berjalan pada perangkat pengguna. Modul ini menggabungkan struktur, interaksi, dan umpan balik yang jelas.
 

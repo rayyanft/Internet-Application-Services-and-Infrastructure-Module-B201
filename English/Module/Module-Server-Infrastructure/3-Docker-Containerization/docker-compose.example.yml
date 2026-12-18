@@ -1,0 +1,20 @@
+# Sample Docker Compose file running Frontend (Nginx) and Backend (Node.js) together.
+# Run with: docker compose -f docker-compose.example.yml up --build
+services:
+  frontend:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  backend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ../../Module-Web-Development/Backend/2-Express-Server:/app
+    command: sh -c "npm install && node server.js"
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development

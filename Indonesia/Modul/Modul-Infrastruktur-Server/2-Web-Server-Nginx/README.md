@@ -24,7 +24,16 @@ server {
 - `index index.html;`: berkas awal ketika URL meminta folder.
 - Titik koma mengakhiri setiap direktif.
 
-Di contoh konfigurasi, `location /` memilih path mulai akar; `$uri` adalah variabel Nginx berisi URI, `$uri/` mencoba direktori yang cocok, dan `=404` mengembalikan status tidak ditemukan jika keduanya tidak tersedia. `try_files` memeriksa kandidat berkas dalam urutan yang ditulis. Dalam perintah terminal, `sudo systemctl status nginx` terdiri atas `sudo` (izin administrator), `systemctl` (pengelola layanan systemd), `status` (aksi baca kondisi), dan `nginx` (nama unit layanan). `sudo nginx -t` menguji sintaks konfigurasi; selalu lakukan sebelum reload agar konfigurasi yang salah tidak memutus layanan.
+Di contoh konfigurasi [nginx.conf](./nginx.conf), `location /` memilih path mulai akar; `$uri` adalah variabel Nginx berisi URI, `$uri/` mencoba direktori yang cocok, dan `=404` mengembalikan status tidak ditemukan jika keduanya tidak tersedia. `try_files` memeriksa kandidat berkas dalam urutan yang ditulis.
+
+### Reverse Proxy ke Backend (Express / Node.js)
+
+Selain menyajikan berkas statis, Nginx sangat sering digunakan sebagai **Reverse Proxy** di depan aplikasi backend. Pada blok `location /api/`:
+- `proxy_pass http://127.0.0.1:3000;` meneruskan permintaan `/api/...` ke server Express lokal yang berjalan di port 3000.
+- `proxy_set_header Host $host;` dan `X-Real-IP` meneruskan informasi host serta alamat IP asli klien ke backend.
+- **Keuntungan:** Frontend dan API diakses lewat satu pintu (`http://localhost:8080`), port backend tetap aman di `127.0.0.1`, dan masalah CORS pada produksi dapat dihindari.
+
+Dalam perintah terminal, `sudo systemctl status nginx` terdiri atas `sudo` (izin administrator), `systemctl` (pengelola layanan systemd), `status` (aksi baca kondisi), dan `nginx` (nama unit layanan). `sudo nginx -t` menguji sintaks konfigurasi; selalu lakukan sebelum reload agar konfigurasi yang salah tidak memutus layanan.
 
 ## Alat dan Persiapan Praktikum
 

@@ -1,6 +1,18 @@
 # Practice Project: Portal Informasi Laboratorium
 
+> **Estimasi waktu pengerjaan:** ~8–12 jam (dapat dicicil paralel saat mengerjakan tiap modul)
+
 Proyek praktik menyatukan materi kurikulum menjadi sebuah produk kecil: portal responsif yang membantu mahasiswa menemukan informasi layanan laboratorium. Kerjakan dari kebutuhan pengguna hingga publikasi; setiap tahap memiliki hasil yang dapat ditinjau.
+
+## Arsitektur Proyek
+
+```mermaid
+flowchart LR
+    U["Mahasiswa (Browser / Mobile)"] -->|"HTTPS / HTTP"| FE["Frontend Web / Mobile"]
+    FE -->|"GET /api/services"| API["Backend Express API"]
+    API -->|"Parameterized SQL"| DB[("SQLite / Database")]
+    API -->|"JSON + Status"| FE
+```
 
 ## Teori Dasar
 
@@ -55,6 +67,16 @@ Serahkan prototipe, tautan repositori, README cara menjalankan, hasil pengujian,
 - Tiga keputusan desain/teknis beserta alasannya.
 - Runbook deployment, cara memeriksa log, cara rollback, dan bukti bahwa tidak ada rahasia ter-commit.
 - Refleksi: tiga hal yang dipelajari, kendala tersulit, dan langkah peningkatan berikutnya.
+
+## Rubrik Penilaian Proyek Praktik
+
+| Kriteria | Bobot | Indikator Lulus / Baik |
+| --- | --- | --- |
+| **Desain & Pengalaman Pengguna** | 20% | Masalah pengguna jelas, prototipe Figma teruji, tata letak responsif di layar ponsel & desktop. |
+| **Fungsionalitas & Integrasi Data** | 30% | Daftar layanan dan pencarian berjalan baik; status *loading*, kosong, dan *error* jaringan tampil jujur. |
+| **Kualitas Kode & Aksesibilitas** | 20% | HTML semantik, navigasi keyboard berfungsi, manipulasi DOM aman (`textContent`), dan query terparameterisasi. |
+| **Keamanan & Deployment** | 15% | Tidak ada token/password di Git (`.gitignore` rapi), aplikasi dapat dijalankan/diakses sesuai runbook. |
+| **Dokumentasi & Refleksi** | 15% | README cara menjalankan lengkap, diagram arsitektur jelas, dan refleksi pembelajaran ditulis dengan jujur. |
 
 ## Referensi
 

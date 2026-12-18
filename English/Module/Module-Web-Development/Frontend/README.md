@@ -1,15 +1,18 @@
 # Frontend
 
-Frontend is the browser-facing part of a web application. It presents information, responds to user input, and communicates with APIs when it needs server data.
+> **Estimated study time:** ~10–14 hours
 
-## Topics in This Folder
+The Frontend is the part of a web application that runs in the user's browser. It displays content, responds to user input, and communicates with APIs when server data is needed.
 
-| Folder | Difference | Typical use |
-| --- | --- | --- |
-| [HTML](./HTML/README.md) | Markup that defines content and its semantic structure. | Headings, forms, navigation, and meaningful page sections. |
-| [CSS](./CSS/README.md) | Styling and layout language for HTML. | Responsive layouts, colors, typography, and interaction states. |
-| [Tailwind CSS](./TailwindCSS/README.md) | A utility-first CSS framework applied through class names. | Building consistent interfaces quickly when utility classes fit the project. |
-| [React.js](./React.js/README.md) | A JavaScript library for component-based user interfaces. | Interfaces with reusable components and changing data/state. |
-| [Frontend](./Frontend/README.md) | A small browser-side example that combines the concepts. | Practicing how markup, styling, and client-side behavior fit together. |
+## Ordered Topics
 
-Start with HTML, then CSS, and then JavaScript. Add React or Tailwind when the project benefits from their component or styling approach; neither replaces understanding HTML and CSS fundamentals.
+| No | Folder | Focus | Common Use Cases | Estimate |
+| --- | --- | --- | --- | --- |
+| 1 | [1-HTML](./1-HTML/README.md) | Semantic markup for content structure. | Headings, forms, navigation, tables, and landmarks. | 2–3 hrs |
+| 2 | [2-CSS](./2-CSS/README.md) | Styling, box model, Flexbox/Grid, and responsive design. | Responsive layouts, colors, typography, and focus states. | 2–3 hrs |
+| 3 | [3-JavaScript](./3-JavaScript/README.md) | Browser JavaScript basics and event listeners. | Interactive behavior on web pages. | 2 hrs |
+| 4 | [4-DOM-Interactivity](./4-DOM-Interactivity/README.md) | Forms, search/filtering, and safe DOM updates. | Combining HTML, CSS, and JS in real features. | 1.5 hrs |
+| 5 | [5-TailwindCSS](./5-TailwindCSS/README.md) | Utility-first CSS framework using class names. | Rapid, consistent styling in modern apps. | 1.5 hrs |
+| 6 | [6-React.js](./6-React.js/README.md) | Component-based JavaScript UI library. | Reusable components and dynamic UI state. | 2–3 hrs |
+
+Follow **1-HTML** through **4-DOM-Interactivity** first, then continue to **5-TailwindCSS** and **6-React.js**.

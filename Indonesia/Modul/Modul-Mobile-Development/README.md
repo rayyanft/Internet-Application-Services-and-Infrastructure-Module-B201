@@ -1,6 +1,14 @@
 # Modul: Pengembangan Aplikasi Mobile
 
-Modul ini membawa pemula dari widget Flutter hingga integrasi API. Setiap bagian berdiri sebagai submodul; kerjakan berurutan dan jalankan contoh hanya di emulator atau perangkat uji yang Anda kendalikan.
+> **Estimasi waktu belajar:** ~8–10 jam
+
+Modul ini membawa pemula dari dasar **Flutter** atau **React Native (Expo)** hingga manajemen state dan integrasi API. Kedua jalur kini dilengkapi contoh kode di seluruh submodul (`1` s.d. `4`). Kerjakan berurutan dan jalankan contoh hanya di emulator atau perangkat uji yang Anda kendalikan.
+
+## Capaian Pembelajaran
+
+- Membangun antarmuka dasar aplikasi mobile menggunakan Flutter atau React Native.
+- Mengelola perubahan data antarmuka (*state*) lokal serta memahami kapan state perlu dibagikan antarlayar.
+- Menghubungkan aplikasi mobile ke API HTTP dan menangani kondisi *loading*, sukses, kosong, dan *error* jaringan.
 
 ## Teori Dasar
 

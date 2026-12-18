@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Full-Stack Practice: Laboratory Services Portal</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+      form { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+      input { flex: 1; padding: 0.5rem; }
+      button { padding: 0.5rem 1rem; cursor: pointer; }
+      .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+      .badge { font-size: 0.85rem; font-weight: 600; }
+      .error { color: #b91c1c; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Laboratory Services Portal (Full-Stack)</h1>
+      <p>The list below is fetched live from the Express API + local SQLite database.</p>
+    </header>
+
+    <main>
+      <form id="search-form">
+        <label for="search-input" class="sr-only">Search services</label>
+        <input id="search-input" type="search" placeholder="Search services (e.g., Lab, Consultation)..." />
+        <button type="submit">Search</button>
+      </form>
+
+      <p id="status" aria-live="polite">Loading data...</p>
+      <section id="service-list" aria-label="Service list"></section>
+    </main>
+
+    <script>
+      const API_BASE = "http://127.0.0.1:3000";
+      const form = document.getElementById("search-form");
+      const input = document.getElementById("search-input");
+      const statusEl = document.getElementById("status");
+      const listEl = document.getElementById("service-list");
+
+      async function fetchServices(query = "") {
+        statusEl.className = "";
+        statusEl.textContent = "Loading data from server...";
+        listEl.replaceChildren();
+
+        try {
+          const url = query
+            ? `${API_BASE}/api/services?q=${encodeURIComponent(query)}`
+            : `${API_BASE}/api/services`;
+
+          const response = await fetch(url);
+          if (!response.ok) {
+            throw new Error(`Server responded with status ${response.status}`);
+          }
+
+          const services = await response.json();
+
+          if (services.length === 0) {
+            statusEl.textContent = "No services match your search.";
+            return;
+          }
+
+          statusEl.textContent = `Showing ${services.length} service(s).`;
+          services.forEach((service) => {
+            const card = document.createElement("article");
+            card.className = "card";
+
+            const title = document.createElement("h2");
+            title.textContent = service.name;
+
+            const desc = document.createElement("p");
+            desc.textContent = service.description;
+
+            const badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = service.is_available ? "Status: Available" : "Status: Unavailable";
+
+            card.append(title, desc, badge);
+            listEl.append(card);
+          });
+        } catch (error) {
+          statusEl.className = "error";
+          statusEl.textContent =
+            "Unable to reach the API server. Make sure Express is running at http://127.0.0.1:3000.";
+          console.error(error);
+        }
+      }
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        fetchServices(input.value.trim());
+      });
+
+      fetchServices();
+    </script>
+  </body>
+</html>

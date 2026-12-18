@@ -1,4 +1,4 @@
-# Modul Web 2: Dasar CSS dan Layout Responsif
+# Frontend 2: Dasar CSS dan Layout Responsif
 
 CSS (*Cascading Style Sheets*) mengatur tampilan halaman HTML. Jika HTML adalah kerangka rumah, CSS adalah pilihan cat, jarak, dan susunan furnitur yang membuat rumah nyaman ditempati.
 

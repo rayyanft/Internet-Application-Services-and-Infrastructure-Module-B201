@@ -1,0 +1,13 @@
+{
+  "name": "express-server-latihan",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Contoh server Express dasar untuk latihan Modul Backend 2",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

@@ -1,4 +1,4 @@
-# Modul Web 3: Pengenalan Tailwind CSS
+# Frontend 5: Pengenalan Tailwind CSS
 
 Tailwind CSS adalah framework CSS utility-first. Alih-alih menulis aturan untuk setiap komponen, kita menyusun utility class pada elemen. Ini seperti menggunakan label instruksi kecil untuk jarak, warna, layout, dan tipografi.
 

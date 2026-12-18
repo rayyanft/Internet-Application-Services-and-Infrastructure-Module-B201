@@ -30,6 +30,10 @@ EXPOSE 80
 4. Buka `http://localhost:8080` dan periksa halaman.
 5. Tekan `Ctrl+C` untuk menghentikan container foreground dan pastikan container latihan tidak lagi berjalan.
 
+## Mengenal Docker Compose (Multi-Container)
+
+Jika aplikasi terdiri dari lebih dari satu layanan (misalnya **Frontend Nginx** + **Backend Express** + **Database**), kita dapat mendefinisikannya dalam satu berkas YAML menggunakan **Docker Compose**. Lihat contoh [docker-compose.example.yml](./docker-compose.example.yml) untuk memahami cara kerja `services`, `ports`, `volumes`, dan `depends_on`.
+
 ## Tugas Modul
 
 Buat image halaman proyek, jalankan pada port lokal yang berbeda, dan dokumentasikan build serta run. Jelaskan perbedaan image dengan container dan mengapa rahasia tidak ditulis dalam Dockerfile.
