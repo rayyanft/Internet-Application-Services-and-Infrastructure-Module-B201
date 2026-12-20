@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 
-# Print current working directory path.
+# Current working directory
 pwd
 
-# Display the username of the active shell user.
+# Active username
 whoami
 
-# Inspect available filesystem storage capacity in human-readable units (e.g. GB).
+# Available disk space
 df -h
 
-# Display total, used, and available system RAM memory.
+# System RAM usage
 free -h
 
-# Command to refresh package repository metadata indices; does not install or upgrade packages.
-# Run manually in your Ubuntu VM once prompted for sudo authentication.
+# Refresh package index manually inside your Ubuntu VM
 # sudo apt update

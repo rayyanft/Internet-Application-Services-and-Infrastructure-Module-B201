@@ -1,6 +1,14 @@
 # Module: UI/UX Design with Figma
 
-Welcome to the UI/UX module! Before writing code, we will learn how to identify user needs, map user journeys, and validate design prototypes to ensure our applications are not only visually appealing, but also intuitive, accessible, and practical to use.
+Estimated study time: around 4-6 hours.
+
+Before writing code, this module covers how to understand user needs, map screen flows, and test a prototype so the app is actually easy to use instead of just looking good.
+
+## Learning Outcomes
+
+- Frame a user problem without jumping straight into feature ideas.
+- Build user flows, wireframes, and interactive prototypes using components and Auto Layout in Figma.
+- Run a lightweight usability test and document the resulting design change.
 
 ## Basic Theory
 

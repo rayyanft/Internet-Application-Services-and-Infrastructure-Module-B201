@@ -1,15 +1,20 @@
 # Mobile Module 4: API Integration
 
-In this module, our mobile application retrieves dynamic data from a remote REST API. We will examine the complete lifecycle of network requests: dispatching HTTP requests, parsing JSON responses, handling loading states, rendering data collections, and gracefully recovering from network disconnects.
+Estimated study time: ~2–3 hours
+
+In this module, our mobile application retrieves dynamic data from a remote REST API. We cover the request lifecycle, JSON responses, loading, empty, success, and error states without masking network failures with fake data. Both **Flutter** ([services.dart](./services.dart)) and **React Native** ([App.js](./App.js)) examples are included.
 
 ## Basic Theory
 
-Web APIs accept HTTP requests and return status codes alongside structured payloads (predominantly JSON). In mobile engineering:
+Web APIs accept HTTP requests and return status codes alongside structured payloads (predominantly JSON). Never assume client devices enjoy persistent connectivity, and never hardcode private API keys or database secrets in client application binaries.
+
+### Flutter Track ([services.dart](./services.dart))
 - `async`: Flags functions containing asynchronous computations that execute without blocking the main rendering isolate.
 - `await`: Suspends function execution until the target `Future` resolves.
 - `Future`: A Dart type representing a potential value or error that will become available in the future.
 
-Never assume client devices enjoy persistent connectivity, and never hardcode private API keys or database secrets in client application binaries.
+### React Native Track ([App.js](./App.js))
+React Native provides the built-in `fetch` API just like browsers. Initial loading runs inside `useEffect(() => { loadServices(); }, [])`, while `loading`, `error`, and `services` are stored with `useState`. `ActivityIndicator` shows loading state and `FlatList` renders lists efficiently.
 
 Dissecting [services.dart](./services.dart):
 - `import 'dart:convert';`: Loads JSON encoding and decoding utilities from the Dart core SDK.

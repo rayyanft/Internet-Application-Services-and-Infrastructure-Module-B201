@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, ActivityIndicator, Button, StyleSheet } from "react-native";
 
-// Contoh integrasi API di React Native (Expo) dengan status loading, sukses, kosong, dan error.
 export default function App() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,7 +23,7 @@ export default function App() {
     }
   }
 
-  // Jalankan pengambilan data satu kali saat komponen pertama kali tampil.
+  // Dependency array [] membuat loadServices dipanggil sekali saat komponen pertama kali tampil
   useEffect(() => {
     loadServices();
   }, []);

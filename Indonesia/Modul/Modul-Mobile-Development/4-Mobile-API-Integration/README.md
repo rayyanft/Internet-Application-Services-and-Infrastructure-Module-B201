@@ -1,6 +1,6 @@
 # Modul Mobile 4: Integrasi API
 
-> **Estimasi waktu belajar:** ~2–3 jam
+Estimasi waktu belajar: ~2–3 jam
 
 Pada modul ini aplikasi mobile meminta data dari API. Kita akan melihat alur request, respons JSON, keadaan memuat (*loading*), hasil kosong (*empty*), sukses, dan *error* tanpa menampilkan data secara keliru ketika jaringan gagal. Modul ini menyediakan contoh untuk **Flutter** ([services.dart](./services.dart)) dan **React Native** ([App.js](./App.js)).
 

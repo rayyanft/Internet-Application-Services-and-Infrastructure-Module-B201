@@ -1,7 +1,7 @@
 # Prerequisite Module: Git & Internet Networking Basics
 
-> **Estimated study time:** ~3–4 hours
-> **Target audience:** Beginners new to version control with Git or how the internet works behind the scenes.
+Estimated study time: ~3–4 hours
+Target audience: Beginners new to version control with Git or how the internet works behind the scenes.
 
 Before designing applications and writing code, two foundational skills appear across almost every module in this curriculum: **version control (Git)** and **internet networking fundamentals (DNS, IP, Ports, HTTP/HTTPS, CORS)**.
 

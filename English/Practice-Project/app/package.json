@@ -1,0 +1,14 @@
+{
+  "name": "lab-service-reservation-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laboratory Services & Reservation Portal — Full-stack portfolio reference project",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-api.mjs"
+  }
+}

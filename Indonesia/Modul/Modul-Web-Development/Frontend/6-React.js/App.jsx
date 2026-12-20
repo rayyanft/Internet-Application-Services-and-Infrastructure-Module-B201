@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-// Komponen menerima judul dan deskripsi sebagai props.
+// Props (title, description) dikirim dari komponen induk
 function ServiceCard({ title, description }) {
   return (
     <article>
@@ -10,9 +10,8 @@ function ServiceCard({ title, description }) {
   );
 }
 
-// App adalah komponen utama yang dirender oleh proyek React.
 export default function App() {
-  // useState menyimpan nilai yang berubah saat tombol ditekan.
+  // useState memicu render ulang komponen setiap kali setVisits dipanggil
   const [visits, setVisits] = useState(0);
 
   return (

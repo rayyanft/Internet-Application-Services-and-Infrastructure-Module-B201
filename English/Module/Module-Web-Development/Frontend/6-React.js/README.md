@@ -1,4 +1,4 @@
-# Web Module 6: Introduction to React.js
+# Frontend 6: Introduction to React.js
 
 React is a popular declarative JavaScript library for composing modern user interfaces out of reusable components. Instead of authoring monolithic HTML pages, we architect modular, testable, and maintainable units that manage their own state.
 

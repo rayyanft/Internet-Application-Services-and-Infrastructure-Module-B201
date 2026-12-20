@@ -1,74 +1,86 @@
-# Practice Project: Laboratory Information Portal
+# Practice Project: Laboratory Services & Reservation Portal
 
-This practice project brings together concepts across the entire curriculum into a unified, functional product: a responsive portal that helps students find information about laboratory services and schedules. Work through the project from user requirements all the way to deployment; every stage produces reviewable deliverables.
+Estimated time: ~8–12 hours (work in parallel as you finish modules)
+Runnable reference app: Included in [app/](./app/) (requires `Node.js 22.5+` with zero external build dependencies).
 
-## Basic Theory
+This capstone brings the curriculum together into a portfolio-ready full-stack web application: a **Laboratory Services & Reservation Portal**. Beyond listing services and schedules, it supports live search and category filtering, submitting reservations (`POST`), approving or cancelling requests (`PATCH`), deleting records (`DELETE`), relational SQLite storage (`services` & `bookings`), and automated API integration tests.
 
-A software product is more than just code. We start from real user problems, create design specifications, construct the user interface, integrate dynamic data, and safely deploy the service. For beginners, initial scope is deliberately constrained: focus on public information and sample schedules. User authentication, personal data storage, payment processing, and administrative panels are deferred to later iterations.
+## Why This Project Works for a Portfolio
 
-Data flow can be understood as a client-server conversation:
-1. The browser renders the user interface.
-2. When data is needed, the frontend dispatches an HTTP request to an API endpoint.
-3. The backend validates the request and queries the data source.
-4. The server returns structured JSON back to the client.
-5. The frontend parses the response and updates the DOM.
+A static page or read-only (`GET`) list usually looks like a basic tutorial exercise. The reference app in [app/](./app/) goes further so it works well as a real GitHub project:
 
-If any stage fails, users must receive transparent, clear error messages rather than fictitious data masquerading as a successful response.
+- Uses two linked SQLite tables (`services` and `bookings` via foreign key), server-side input validation, and proper HTTP status codes (`200`, `201`, `400`, `404`).
+- Uses parameterized SQL queries (`?`), renders user text with `textContent` (to prevent XSS), supports keyboard navigation, and shows clear loading/empty/error states.
+- Runs on built-in Node.js modules (`node:http` and `node:sqlite`) with no native C++ build steps, and includes an API test script (`npm test`).
 
-## Tools and Lab Preparation
+## Project Architecture
 
-- A code editor, modern web browser, Git, and terminal.
-- Figma for UI prototyping; Node.js/npm for web frontend; additional tooling matching your framework choice.
-- SQLite or mock in-memory data for initial phases; server access only upon mentor approval.
-- Initialize a Git repository with a `README.md`, `.gitignore`, and mock seed data. Never commit tokens, passwords, private keys, personal addresses, or confidential student records.
-- Before utilizing cloud hosting services, ensure your account is authorized and understand free tier boundaries and billing limits.
+```mermaid
+flowchart LR
+    U["Student (Browser)"] -->|"HTTP"| FE["Frontend (HTML, CSS, JS in public/)"]
+    FE -->|"GET / POST / PATCH / DELETE"| API["Backend REST API (server.js)"]
+    API -->|"Parameterized SQL"| DB[("SQLite (services & bookings)")]
+    API -->|"JSON + Status Code"| FE
+```
 
-## Hands-on Project Phases
+## Running the Reference App (`app/`)
 
-### Phase 1 — Problem Definition & Design
+Prerequisites: **Node.js v22.5+** (`node -v`).
 
-1. Define the user problem in a single clear statement and establish scope boundaries for version 1.0.
-2. Map out a user flow for discovering laboratory services and viewing schedule information.
-3. Construct wireframes and an interactive prototype in Figma. Conduct usability testing with a peer and document points of friction.
+```bash
+cd app
+npm test    # Run 9 automated CRUD & validation API test scenarios
+npm start   # Start the server at http://127.0.0.1:3000
+```
 
-### Phase 2 — Web Pages & User Interface
+## REST API Contract
 
-4. Build semantic HTML structures using `<header>`, `<nav>`, `<main>`, `<section>`, and `<footer>`.
-5. Apply responsive CSS styling that supports keyboard accessibility and adequate color contrast.
-6. Implement JavaScript for client-side search and filtering. Verify that empty state messages and error feedback are intuitive.
-7. If transitioning to React, decompose the UI into modular components, pass data via props, and manage dynamic interactions in component state.
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Health check (`{"status":"ok"}`). |
+| `GET` | `/api/services?q=...&category=...&available=1` | List services with optional search and filters. |
+| `GET` | `/api/services/:id` | Get a single service by ID. |
+| `GET` | `/api/bookings` | List reservations joined with service name. |
+| `POST` | `/api/bookings` | Create a reservation after validating service availability. |
+| `PATCH` | `/api/bookings/:id` | Update reservation status (`approved` or `cancelled`). |
+| `DELETE` | `/api/bookings/:id` | Delete a reservation record. |
 
-### Phase 3 — Data & Backend Services
+## Hands-on Phases
 
-8. Define the data model schema with attributes such as `{ id, name, description, schedule }`. The `id` uniquely identifies each entry, while other properties provide display metadata. Never expose sensitive secrets to the frontend client.
-9. Implement a Node.js/Express API service if required. Begin with read-only `GET` endpoints and structured mock data.
-10. Store persistent exercise data in a local SQLite database when appropriate. Always use parameterized queries when incorporating user input into SQL commands.
-11. Test and handle diverse conditions: success responses, empty datasets, invalid query inputs, server exceptions, and network disconnections.
+### Phase 1 — Problem Framing & Design
+1. Write a one-sentence problem statement and define v1.0 scope (service catalog + reservation workflow).
+2. Create a user flow, wireframes, and a clickable Figma prototype; run a short peer usability test.
 
-### Phase 4 — Mobile & Deployment
+### Phase 2 — Semantic & Responsive Frontend
+3. Build semantic HTML (`header`, `nav`, `main`, `section`, `aside`, `footer`) with explicit `label` associations.
+4. Apply responsive CSS Grid/Flexbox layouts and visible keyboard focus outlines.
+5. Connect the UI to the API with `fetch` and render content safely via `textContent`.
 
-12. Implement a mobile companion screen using Flutter or React Native as an extension exercise.
-13. Test across small screen sizes, web keyboard navigation, accessibility labels, contrast ratios, and network status notifications.
-14. Choose a deployment method with supervisor approval: Vercel preview for frontend builds, Docker containers for portable packaging, or a lab-managed Ubuntu VPS.
-15. Verify HTTPS configuration, custom domain/URL routing, access logs, and rollback procedures. Following lab sessions, shut down or decommission cloud resources according to guidelines.
+### Phase 3 — Backend API, Database & Testing
+6. Design two relational SQL tables (`services` and `bookings`) with foreign keys and parameterized queries.
+7. Test normal paths, empty search results, invalid payloads (`400`), unavailable services (`400`), missing IDs (`404`), and server-offline errors.
+8. Write an automated API test script (see [app/test-api.mjs](./app/test-api.mjs)).
 
-## Module Assignment
+### Phase 4 — Deployment & Portfolio Packaging
+9. Package with Docker or deploy to an approved host/platform.
+10. Prepare your GitHub repository for your portfolio:
+    - A clear `README.md` with problem summary, architecture diagram, `npm start` / `npm test` instructions, and desktop/mobile screenshots.
+    - Clean commit history and a `.gitignore` excluding `.db` and `.env` files.
+    - Sample resume bullet: *"Built a full-stack Laboratory Services & Reservation Portal (Node.js, SQLite, REST API, HTML/CSS/JS) with relational schema, input validation, and 9 automated API integration tests."*
 
-Submit your prototype, repository link, setup and run instructions in `README.md`, testing evidence, and an approved preview/deployment link. Include:
+## Evaluation Rubric
 
-- Architecture diagrams and data flow specifications.
-- List of completed features alongside documented limitations.
-- Verification evidence covering mobile and desktop viewports, as well as offline/network failure scenarios.
-- Three major technical or design decisions with their rationale.
-- Deployment runbook, log inspection commands, rollback protocol, and verification that no secrets were committed.
-- Personal reflection: three core takeaways, the most challenging obstacle encountered, and planned future improvements.
+| Criterion | Weight | Passing Standard |
+| --- | --- | --- |
+| **UX & Responsive Design** | 20% | Clear problem framing, tested prototype, responsive layout on mobile & desktop. |
+| **Functionality & Data Flow** | 30% | Service filtering and full CRUD bookings work; loading, empty, and error states are honest. |
+| **Code Quality & Accessibility** | 20% | Semantic HTML, keyboard navigation, safe DOM updates (`textContent`), parameterized SQL. |
+| **Security & Deployment** | 15% | No secrets or `.db` files in Git (`.gitignore` clean), reproducible startup instructions. |
+| **Documentation & Testing** | 15% | Complete `README`, passing API test script, and clear reflection notes. |
 
 ## References
 
 - [MDN Web Docs](https://developer.mozilla.org/)
-- [React Learn](https://react.dev/learn)
-- [Express Documentation](https://expressjs.com/)
+- [Node.js Documentation](https://nodejs.org/docs/latest/api/)
 - [SQLite Documentation](https://www.sqlite.org/docs.html)
-- [Flutter Documentation](https://docs.flutter.dev/)
 - [Docker Documentation](https://docs.docker.com/)
-- [Vercel Documentation](https://vercel.com/docs)

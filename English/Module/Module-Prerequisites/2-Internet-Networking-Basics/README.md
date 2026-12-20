@@ -1,6 +1,6 @@
 # Prerequisite 2: Internet Networking Basics for Developers
 
-> **Estimated study time:** ~1.5–2 hours
+Estimated study time: ~1.5–2 hours
 
 Because this curriculum covers **Internet Application Services and Infrastructure**, you need to understand what happens over the network when a user visits a URL in a browser or taps a button in a mobile app.
 

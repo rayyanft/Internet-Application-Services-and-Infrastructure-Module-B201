@@ -1,4 +1,4 @@
-# Web Module 1: HTML — Structure, Content, and Semantics
+# Frontend 1: HTML — Structure, Content, and Semantics
 
 HTML (*HyperText Markup Language*) describes the structure and meaning of web content. A browser reads HTML elements and builds the DOM (*Document Object Model*); CSS controls presentation, and JavaScript can change the page or respond to interaction. HTML itself is not a language for calculations or program logic.
 

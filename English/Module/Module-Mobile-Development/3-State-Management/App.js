@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { View, Text, Button, StyleSheet } from "react-native";
 
-// Local state management example in React Native using the useState hook.
 export default function App() {
-  // count holds the current value; setCount updates it and triggers a re-render.
+  // useState triggers a re-render automatically whenever setCount is called
   const [count, setCount] = useState(0);
 
   return (

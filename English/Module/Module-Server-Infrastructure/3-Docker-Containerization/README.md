@@ -36,6 +36,10 @@ Containers are not complete virtual machines with separate hypervisors; they sha
 4. Open `http://localhost:8080` in your browser and verify the rendered greeting.
 5. Press `Ctrl+C` in your terminal to shut down the foreground container process and verify that no orphaned containers remain running.
 
+## Introducing Docker Compose (Multi-Container)
+
+When an application consists of multiple services (for example, an **Nginx frontend** + **Express backend** + **database**), you can define and run them together in one YAML file using **Docker Compose**. See [docker-compose.example.yml](./docker-compose.example.yml) for how `services`, `ports`, `volumes`, and `depends_on` work together.
+
 ## Module Assignment
 
 Build a custom Docker image hosting your practice project pages, run the container mapped to an alternate non-default host port, and document the complete build and execution output. Provide a written explanation contrasting container images with running containers, and articulate why sensitive credentials must never be included in image layers.

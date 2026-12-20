@@ -1,4 +1,4 @@
-# Web Module 2: CSS Fundamentals and Responsive Layout
+# Frontend 2: CSS Fundamentals and Responsive Layout
 
 CSS (*Cascading Style Sheets*) governs the visual presentation and formatting of HTML documents. If HTML is the architectural framing of a house, CSS represents the paint colors, spatial proportions, and interior furnishings that make the space functional and welcoming.
 

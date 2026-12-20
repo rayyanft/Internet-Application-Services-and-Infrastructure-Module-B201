@@ -1,6 +1,16 @@
 # Module: Server Infrastructure and Deployment
 
-This module introduces server operating systems, HTTP web servers, containerization, and modern deployment pipelines. Always begin experimentation inside local virtual machines; never alter shared servers or open services to the public internet without explicit administrative authorization.
+Estimated study time: ~6–8 hours
+Prerequisites: Read [Prerequisite 2: Internet Networking Basics](../Module-Prerequisites/2-Internet-Networking-Basics/README.md).
+
+This module introduces server operating systems, HTTP web servers (static hosting and reverse proxy), containerization, and deployment pipelines. Always begin experimentation inside local virtual machines; never alter shared servers or open services to the public internet without explicit administrative authorization.
+
+## Learning Outcomes
+
+- Manage users, file permissions, processes, and basic services on Ubuntu Server Linux.
+- Configure Nginx both to serve static files and to act as a reverse proxy for a backend API.
+- Package applications into Docker containers and understand multi-container setups with Docker Compose.
+- Compare deployment strategies (VPS, Vercel, Docker) and write an operations and rollback runbook.
 
 ## Basic Theory
 

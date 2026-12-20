@@ -1,6 +1,6 @@
 # Prerequisite 1: Git and GitHub Basics
 
-> **Estimated study time:** ~1.5–2 hours
+Estimated study time: ~1.5–2 hours
 
 Git is a distributed Version Control System (VCS) that records the history of code changes. GitHub (or GitLab) hosts Git repositories online for backup and team collaboration. Think of Git like save checkpoints in a game—you can always roll back if a change breaks something.
 
@@ -52,7 +52,7 @@ node_modules/
 .DS_Store
 ```
 
-> **Security Rule:** Never commit passwords, API keys, tokens, or SSH private keys. If a secret is accidentally pushed, rotate/revoke it immediately—deleting the file in a later commit does not remove it from Git history.
+Security note: never commit passwords, API keys, tokens, or SSH private keys. If a secret is pushed by accident, revoke or rotate it right away. Deleting the file in a new commit does not erase it from Git history.
 
 ## Hands-on Steps
 

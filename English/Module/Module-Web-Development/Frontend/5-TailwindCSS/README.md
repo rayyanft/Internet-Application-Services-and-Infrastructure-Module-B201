@@ -1,4 +1,4 @@
-# Web Module 3: Introduction to Tailwind CSS
+# Frontend 5: Introduction to Tailwind CSS
 
 Tailwind CSS is a utility-first CSS framework. Rather than authoring bespoke CSS rules for every component, you compose atomic utility classes directly on HTML elements. It functions like applying standardized building blocks for spacing, typography, layout, borders, and colors.
 

@@ -1,6 +1,6 @@
 # Modul Mobile 3: State Management
 
-> **Estimasi waktu belajar:** ~2 jam
+Estimasi waktu belajar: ~2 jam
 
 State management adalah cara aplikasi menyimpan dan membagikan data yang dapat berubah. Modul ini menyediakan contoh untuk **Flutter** ([main.dart](./main.dart)) dan **React Native** ([App.js](./App.js)) agar peserta dapat melanjutkan sesuai jalur pilihan masing-masing.
 

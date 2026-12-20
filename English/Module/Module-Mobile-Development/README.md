@@ -1,6 +1,14 @@
 # Module: Mobile Application Development
 
-This module guides beginners from introductory Flutter and React Native UI widgets to complete API integration. Each section is structured as a dedicated submodule; progress sequentially and test code only on emulators or physical test devices you control.
+Estimated study time: ~8–10 hours
+
+This module guides beginners from introductory **Flutter** or **React Native (Expo)** UI widgets to state management and API integration. Both tracks include matching code examples across all four submodules (`1` through `4`). Progress sequentially and test code only on emulators or physical test devices you control.
+
+## Learning Outcomes
+
+- Build basic mobile interfaces using Flutter or React Native.
+- Manage local UI state and recognize when state needs to be shared across screens.
+- Connect a mobile app to an HTTP API and handle loading, success, empty, and network error states.
 
 ## Basic Theory
 

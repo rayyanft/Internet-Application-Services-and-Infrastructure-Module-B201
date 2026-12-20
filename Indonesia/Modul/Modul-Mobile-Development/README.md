@@ -1,6 +1,6 @@
 # Modul: Pengembangan Aplikasi Mobile
 
-> **Estimasi waktu belajar:** ~8–10 jam
+Estimasi waktu belajar: ~8–10 jam
 
 Modul ini membawa pemula dari dasar **Flutter** atau **React Native (Expo)** hingga manajemen state dan integrasi API. Kedua jalur kini dilengkapi contoh kode di seluruh submodul (`1` s.d. `4`). Kerjakan berurutan dan jalankan contoh hanya di emulator atau perangkat uji yang Anda kendalikan.
 

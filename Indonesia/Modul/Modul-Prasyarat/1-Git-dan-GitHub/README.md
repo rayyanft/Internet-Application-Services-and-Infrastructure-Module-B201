@@ -1,6 +1,6 @@
 # Prasyarat 1: Dasar Git dan GitHub
 
-> **Estimasi waktu belajar:** ~1,5–2 jam
+Estimasi waktu belajar: ~1,5–2 jam
 
 Git adalah sistem kontrol versi (*Version Control System*) yang mencatat riwayat perubahan kode. GitHub (atau GitLab) adalah layanan daring untuk menyimpan repositori Git dan berkolaborasi dengan tim. Analogi sederhananya: Git seperti fitur *save checkpoint* pada gim—kamu bisa kembali ke kondisi sebelumnya jika ada perubahan yang merusak program.
 
@@ -52,7 +52,7 @@ node_modules/
 .DS_Store
 ```
 
-> **Aturan Keamanan:** Jangan pernah meng-commit kata sandi, API key, token, atau *private key* SSH. Jika telanjur ter-push ke publik, segera ganti (*revoke/rotate*) kredensial tersebut—menghapus file di commit baru saja tidak menghapusnya dari riwayat Git.
+Catatan keamanan: jangan pernah meng-commit kata sandi, API key, token, atau private key SSH. Kalau telanjur ter-push ke publik, segera ganti (revoke/rotate) kredensial itu. Menghapus file di commit baru saja tidak menghapusnya dari riwayat Git.
 
 ## Langkah-Langkah Praktikum (Hands-on)
 

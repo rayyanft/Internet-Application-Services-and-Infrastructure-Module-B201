@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { View, Text, Button, StyleSheet } from "react-native";
 
-// Contoh State Management lokal di React Native menggunakan hook useState.
 export default function App() {
-  // count menyimpan nilai state saat ini; setCount memperbarui nilai dan memicu render ulang.
+  // useState memicu render ulang otomatis setiap kali setCount dipanggil
   const [count, setCount] = useState(0);
 
   return (

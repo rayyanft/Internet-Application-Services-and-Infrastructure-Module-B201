@@ -1,5 +1,4 @@
-# Contoh Docker Compose untuk menjalankan Frontend (Nginx) dan Backend (Node.js) bersamaan.
-# Jalankan dengan: docker compose -f docker-compose.example.yml up --build
+# Jalankan: docker compose -f docker-compose.example.yml up --build
 services:
   frontend:
     build: .
@@ -11,7 +10,6 @@ services:
   backend:
     image: node:20-alpine
     working_dir: /app
-    # Contoh: mount folder backend saat latihan lokal (sesuaikan path jika dijalankan).
     volumes:
       - ../../Modul-Web-Development/Backend/2-Express-Server:/app
     command: sh -c "npm install && node server.js"

@@ -1,8 +1,7 @@
 import { useState } from "react";
 
-// ServiceCard is an independent, reusable component displaying service information.
+// Props (title, description) are passed down from the parent component
 function ServiceCard({ title, description }) {
-  // title and description are received as props passed from the parent component.
   return (
     <article>
       <h2>{title}</h2>
@@ -11,9 +10,8 @@ function ServiceCard({ title, description }) {
   );
 }
 
-// App serves as the root component rendered by the React application.
 export default function App() {
-  // useState maintains stateful values across component re-renders.
+  // useState triggers a component re-render whenever setVisits is called
   const [visits, setVisits] = useState(0);
 
   return (

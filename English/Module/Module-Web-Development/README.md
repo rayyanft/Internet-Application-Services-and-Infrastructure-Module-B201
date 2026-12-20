@@ -1,9 +1,9 @@
 # Web Development Module
 
-> **Estimated study time:** ~20–28 hours (flexible / *self-paced*)
-> **Prerequisites:** Recommended to read [Prerequisite Module](../Module-Prerequisites/README.md) (Git & Internet Networking Basics).
+Estimated study time: ~20–28 hours (self-paced)
+Prerequisites: Read [Prerequisite Module](../Module-Prerequisites/README.md) (Git & Internet Networking Basics).
 
-This module introduces how modern web applications separate responsibilities into browser interfaces (**Frontend**), server logic (**Backend**), data communication (**API**), and persistent storage (**Database**). Submodules are numbered so beginners can follow a clear sequence from scratch.
+This module divides web applications into four core parts: browser UI (**Frontend**), server logic (**Backend**), data exchange (**API**), and storage (**Database**). Submodules are numbered in sequence so beginners can follow along from scratch.
 
 ## Learning Outcomes
 
@@ -66,6 +66,25 @@ Stores and retrieves persistent data. Start with [SQL and SQLite fundamentals](.
 4. Study relational storage in **Database** (`README.md` + `schema.sql`), then compare database options.
 5. Connect all layers in [Backend/4-Fullstack-Integration](./Backend/4-Fullstack-Integration/README.md) before starting the [Practice Project](../../Practice-Project/README.md).
 
+## Tech Stack & Roadmap: Static vs Dynamic Websites
+
+To show how the modules above combine in practice, here is the difference in roadmap and tech stack for the two main types of websites:
+
+### 1. Static Website
+Displays the same content to every visitor. Well-suited for personal portfolios, landing pages, or simple laboratory profiles.
+- **Tech Stack (Frontend Only):** HTML, CSS, JavaScript (+ optional Tailwind CSS).
+- **Hosting:** GitHub Pages or Vercel.
+- **Workflow:** Build structure with **HTML** -> style responsively with **CSS / Tailwind CSS** -> add lightweight interactivity with **JavaScript** -> deploy to **GitHub Pages / Vercel**.
+
+### 2. Dynamic Website
+Loads data that changes based on user interaction or database records. Well-suited for laboratory service portals, e-commerce, or inventory dashboards.
+- **Tech Stack (Full-Stack):**
+  - **Frontend:** HTML/CSS/JS or React.js + Tailwind CSS.
+  - **Backend:** Node.js + Express.js (providing a REST API).
+  - **Database:** SQLite (local), PostgreSQL / MySQL, or a BaaS such as Supabase / Firebase.
+  - **Hosting:** Vercel (Frontend) + VPS/Render/Railway/Docker (Backend & Database).
+- **Workflow:** Design **Frontend** UI -> design **Database** schema -> build **Backend API** -> connect Frontend via `fetch` -> deploy and test publicly.
+
 ---
 
-> **Security Note:** Use mock data during practice and never commit credentials, API keys, or private keys to Git.
+Security Note: Use mock data during practice and never commit credentials, API keys, or private keys to Git.

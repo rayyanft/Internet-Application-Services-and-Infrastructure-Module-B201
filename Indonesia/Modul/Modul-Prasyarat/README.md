@@ -1,7 +1,7 @@
 # Modul Prasyarat: Git & Dasar Jaringan Internet
 
-> **Estimasi waktu belajar:** ~3–4 jam
-> **Target peserta:** Pemula yang belum terbiasa menggunakan Git atau belum memahami cara kerja internet di balik layar.
+Estimasi waktu belajar: ~3–4 jam
+Target peserta: Pemula yang belum terbiasa menggunakan Git atau belum memahami cara kerja internet di balik layar.
 
 Sebelum mulai merancang aplikasi dan menulis kode, ada dua fondasi yang dipakai di hampir seluruh modul kurikulum ini: **pengelolaan versi kode (Git)** dan **cara kerja jaringan internet (DNS, IP, Port, HTTP/HTTPS, CORS)**.
 

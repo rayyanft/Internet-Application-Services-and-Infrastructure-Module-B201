@@ -1,16 +1,11 @@
 <!doctype html>
-<!-- Deklarasi ini meminta browser memakai mode standar HTML modern. -->
 <html lang="id">
 <head>
-  <!-- UTF-8 mendukung huruf dan simbol yang digunakan dalam halaman. -->
   <meta charset="utf-8">
-  <!-- Viewport membuat lebar halaman mengikuti lebar layar perangkat. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Judul dokumen muncul pada tab browser dan bookmark. -->
   <title>Informasi Laboratorium Komputasi</title>
 </head>
 <body>
-  <!-- Header menjadi pengantar halaman; nav berisi tautan ke bagian penting. -->
   <header>
     <h1>Laboratorium Komputasi</h1>
     <p>Ruang belajar, praktikum, dan kolaborasi teknologi.</p>
@@ -23,7 +18,6 @@
     </nav>
   </header>
 
-  <!-- Main menandai konten utama yang unik pada halaman ini. -->
   <main>
     <section id="layanan" aria-labelledby="judul-layanan">
       <h2 id="judul-layanan">Layanan</h2>
@@ -39,7 +33,7 @@
         <p>Peserta diminta membawa laptop dan menyiapkan editor kode.</p>
       </article>
       <figure>
-        <!-- Ganti src dengan gambar milik proyek; alt menjelaskan informasi gambar. -->
+        <!-- Ganti src dengan path gambar lokal proyek -->
         <img src="images/laboratorium.jpg" alt="Mahasiswa belajar bersama di laboratorium komputer" width="800" height="450">
         <figcaption>Kegiatan belajar di laboratorium.</figcaption>
       </figure>
@@ -74,7 +68,7 @@
     <section id="kontak" aria-labelledby="judul-kontak">
       <h2 id="judul-kontak">Kontak dan Pendaftaran</h2>
       <p>Hubungi pengelola melalui <a href="mailto:lab@example.org">email laboratorium</a>.</p>
-      <!-- Form ini contoh struktur saja; action perlu disesuaikan dengan layanan server. -->
+      <!-- action perlu diarahkan ke endpoint backend saat sudah terhubung ke server -->
       <form action="#kontak" method="get">
         <p>
           <label for="nama">Nama lengkap</label>
@@ -100,7 +94,6 @@
     </section>
   </main>
 
-  <!-- Footer menutup halaman dengan keterangan hak cipta. -->
   <footer>
     <p><small>&copy; 2026 Laboratorium Komputasi</small></p>
   </footer>

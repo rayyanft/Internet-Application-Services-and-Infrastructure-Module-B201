@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 
-# Menampilkan lokasi direktori aktif.
+# Direktori kerja aktif
 pwd
 
-# Menampilkan identitas akun yang menjalankan perintah.
+# Akun pengguna saat ini
 whoami
 
-# Menampilkan kapasitas dan ruang disk dengan ukuran yang mudah dibaca.
+# Sisa ruang disk
 df -h
 
-# Menampilkan penggunaan memori sistem.
+# Penggunaan RAM
 free -h
 
-# Perintah pembaruan indeks paket; tidak memasang paket baru.
-# Jalankan secara manual di VM Ubuntu setelah memahami permintaan kata sandi.
+# Perbarui indeks paket secara manual di VM Ubuntu
 # sudo apt update

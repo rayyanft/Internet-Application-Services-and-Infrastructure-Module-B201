@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, ActivityIndicator, Button, StyleSheet } from "react-native";
 
-// React Native (Expo) API integration example handling loading, success, empty, and error states.
 export default function App() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,6 +23,7 @@ export default function App() {
     }
   }
 
+  // Empty dependency array [] runs loadServices once when the component mounts
   useEffect(() => {
     loadServices();
   }, []);

@@ -1,4 +1,4 @@
-# Supplementary Web Module: Backend Fundamentals with Express
+# Backend 2: Express Server Fundamentals
 
 The backend service receives client requests, applies application business logic, and returns structured responses. This module demonstrates running a lightweight API server locally on your machine.
 

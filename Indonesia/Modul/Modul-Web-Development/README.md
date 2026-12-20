@@ -1,9 +1,9 @@
 # Modul Web Development
 
-> **Estimasi waktu belajar:** ~20–28 jam (fleksibel / *self-paced*)
-> **Prasyarat:** Disarankan sudah membaca [Modul Prasyarat](../Modul-Prasyarat/README.md) (Git dasar & Dasar Jaringan Internet).
+Estimasi waktu belajar: ~20–28 jam (self-paced)
+Prasyarat: Sudah membaca [Modul Prasyarat](../Modul-Prasyarat/README.md) (Git dasar & Dasar Jaringan Internet).
 
-Modul ini mengenalkan pembagian aplikasi web menjadi antarmuka browser (**Frontend**), logika server (**Backend**), komunikasi data (**API**), dan penyimpanan (**Database**). Materi disusun berurutan dengan nomor agar peserta yang belajar dari nol dapat mengikuti alur secara bertahap.
+Modul ini membagi aplikasi web menjadi empat bagian utama: antarmuka browser (**Frontend**), logika server (**Backend**), komunikasi data (**API**), dan penyimpanan (**Database**). Setiap submodul diberi nomor urut agar mudah diikuti dari awal.
 
 ## Capaian Pembelajaran
 
@@ -87,4 +87,4 @@ Memuat data yang berubah-ubah bergantung pada interaksi pengguna atau isi basis 
 
 ---
 
-> **Catatan Keamanan:** Gunakan data fiktif saat latihan dan jangan pernah memasukkan kredensial, API key, atau private key ke Git.
+Catatan Keamanan: Gunakan data fiktif saat latihan dan jangan pernah memasukkan kredensial, API key, atau private key ke Git.

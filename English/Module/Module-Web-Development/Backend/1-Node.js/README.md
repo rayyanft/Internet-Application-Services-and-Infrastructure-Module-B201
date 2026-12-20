@@ -1,4 +1,4 @@
-# Web Module 5: Node.js Fundamentals
+# Backend 1: Node.js Fundamentals
 
 Node.js is an asynchronous runtime environment that executes JavaScript outside the web browser—such as in command-line terminals or on backend servers. While browsers provide global web APIs like `window` and `document`, Node.js programs do not inherently possess a browser DOM; instead, they have access to operating system APIs, file systems, and network sockets.
 

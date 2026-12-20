@@ -1,6 +1,6 @@
 # Frontend
 
-> **Estimated study time:** ~10–14 hours
+Estimated study time: ~10–14 hours
 
 The Frontend is the part of a web application that runs in the user's browser. It displays content, responds to user input, and communicates with APIs when server data is needed.
 

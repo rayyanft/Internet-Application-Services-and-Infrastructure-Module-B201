@@ -1,8 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 
-// ServiceCard is a reusable component rendering an individual service entry.
+// Props (title, description) are passed down from the parent App component
 function ServiceCard({ title, description }) {
-  // title and description are incoming props supplied by the parent component.
   return (
     <View style={styles.card}>
       <Text style={styles.cardTitle}>{title}</Text>
@@ -11,7 +10,6 @@ function ServiceCard({ title, description }) {
   );
 }
 
-// App is the root entry component for this React Native mobile application.
 export default function App() {
   return (
     <View style={styles.container}>
@@ -24,7 +22,6 @@ export default function App() {
   );
 }
 
-// StyleSheet organizes component styling rules into an optimized, structured object.
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 24, justifyContent: "center" },
   heading: { fontSize: 24, fontWeight: "bold", marginBottom: 16 },

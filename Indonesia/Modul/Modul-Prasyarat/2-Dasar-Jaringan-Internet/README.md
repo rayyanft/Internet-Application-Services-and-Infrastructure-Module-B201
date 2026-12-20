@@ -1,6 +1,6 @@
 # Prasyarat 2: Dasar Jaringan Internet untuk Pengembang Aplikasi
 
-> **Estimasi waktu belajar:** ~1,5–2 jam
+Estimasi waktu belajar: ~1,5–2 jam
 
 Karena kurikulum ini membahas **Layanan Aplikasi Internet dan Infrastrukturnya**, kamu perlu memahami apa yang sebenarnya terjadi di jaringan saat pengguna mengetik sebuah alamat web di browser atau menekan tombol di aplikasi mobile.
 

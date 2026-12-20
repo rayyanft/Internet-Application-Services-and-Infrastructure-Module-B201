@@ -28,18 +28,16 @@ if (countRow.total === 0) {
   insert.run("Mobile Test Device Loan", "Physical test devices for mobile app practice.", 0);
 }
 
-// Allow cross-origin requests for local practice.
-// In production, restrict origin to your official frontend domain instead of "*".
+// In production, restrict cors() to your official frontend origin instead of "*"
 app.use(cors());
 app.use(express.json());
 
-// GET /api/services with optional search filter (?q=...)
 app.get("/api/services", (req, res) => {
   try {
     const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
 
     if (query) {
-      // Parameterized query (?) prevents SQL Injection.
+      // Use ? placeholders so user input is never interpreted as SQL syntax
       const stmt = db.prepare(
         "SELECT id, name, description, is_available FROM services WHERE LOWER(name) LIKE ? OR LOWER(description) LIKE ?"
       );
@@ -57,7 +55,6 @@ app.get("/api/services", (req, res) => {
   }
 });
 
-// GET /api/services/:id with parameter validation and 404 handling.
 app.get("/api/services/:id", (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id <= 0) {

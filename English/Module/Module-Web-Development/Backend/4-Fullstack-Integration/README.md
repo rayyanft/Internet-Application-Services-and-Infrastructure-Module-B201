@@ -1,7 +1,7 @@
 # Backend 4: Full-Stack Integration (Frontend + CORS + Express + SQLite)
 
-> **Estimated study time:** ~2.5–3 hours
-> **Prerequisites:** [Frontend 4](../../Frontend/4-DOM-Interactivity/README.md), [Backend 2](../2-Express-Server/README.md), [Backend 3](../3-API/README.md), and [SQLite Database](../../Database/README.md).
+Estimated study time: ~2.5–3 hours
+Prerequisites: [Frontend 4](../../Frontend/4-DOM-Interactivity/README.md), [Backend 2](../2-Express-Server/README.md), [Backend 3](../3-API/README.md), and [SQLite Database](../../Database/README.md).
 
 In earlier modules, Frontend, Backend, and Database ran separately. Here we **connect all three** in an end-to-end flow: an HTML page fetches data from an Express API, and Express reads that data from a local SQLite database using parameterized queries.
 
@@ -29,7 +29,7 @@ flowchart LR
   ```bash
   npm install
   ```
-  Installed packages: `express`, `cors`, and `better-sqlite3`.
+  Installed packages: `express`, `cors`, and `better-sqlite3`. (If your machine hits C++ compilation issues when installing `better-sqlite3` and you run Node.js v22.5+, you can also check the zero-dependency built-in `node:sqlite` example in [Practice Project](../../../../Practice-Project/app/server.js).)
 
 ## Hands-on Steps
 

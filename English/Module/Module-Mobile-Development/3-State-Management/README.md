@@ -1,12 +1,24 @@
 # Mobile Module 3: State Management
 
-State management governs how an application stores, mutates, and propagates reactive data across views. We begin with local component state in Flutter before examining when and how data must be elevated and shared across broader widget subtrees.
+Estimated study time: ~2 hours
+
+State management governs how an application stores, mutates, and propagates reactive data across views. This module includes examples for both **Flutter** ([main.dart](./main.dart)) and **React Native** ([App.js](./App.js)) so you can follow your chosen track.
 
 ## Basic Theory
 
-Think of application state as a stadium scoreboard: when an event occurs, the underlying numerical score changes and the visual display must promptly reflect the updated value. In Flutter, `StatefulWidget` instances delegate mutable state to a persistent `State` object. Calling `setState` signals the Flutter framework that internal variables have changed, causing the framework to schedule a rebuild of that widget's `build()` tree.
+Think of application state as a stadium scoreboard: when an event occurs, the underlying numerical score changes and the visual display must promptly reflect the updated value.
 
-When data is isolated to a single component view, local state is typically the most clean and performant strategy. When disparate screens must synchronize identical datasets, broader architectural patterns (such as `ChangeNotifier`, Provider, Riverpod, or BLoC) become appropriate.
+### Flutter Track (`main.dart`)
+In Flutter, `StatefulWidget` instances delegate mutable state to a persistent `State` object. Calling `setState` signals the Flutter framework that internal variables have changed, causing the framework to schedule a rebuild of that widget's `build()` tree. When disparate screens must synchronize identical datasets, patterns such as `ChangeNotifier`, Provider, Riverpod, or BLoC become appropriate.
+
+### React Native Track (`App.js`)
+In React Native, local state is managed with the `useState(initialValue)` hook:
+```jsx
+const [count, setCount] = useState(0);
+// Update based on the previous value to stay safe during batched renders:
+setCount((prev) => prev + 1);
+```
+When multiple screens need to share state, React Native projects can use **React Context** or libraries such as **Zustand** or **Redux Toolkit**.
 
 ```dart
 int count = 0;

@@ -1,7 +1,7 @@
 # Modul: Infrastruktur Server dan Deployment
 
-> **Estimasi waktu belajar:** ~6–8 jam
-> **Prasyarat:** Disarankan sudah membaca [Prasyarat 2: Dasar Jaringan Internet](../Modul-Prasyarat/2-Dasar-Jaringan-Internet/README.md).
+Estimasi waktu belajar: ~6–8 jam
+Prasyarat: Disarankan sudah membaca [Prasyarat 2: Dasar Jaringan Internet](../Modul-Prasyarat/2-Dasar-Jaringan-Internet/README.md).
 
 Modul ini mengenalkan sistem operasi server, web server (*static* & *reverse proxy*), container, dan cara publikasi. Mulai dari mesin virtual lokal; jangan mengubah server bersama atau membuka layanan ke internet tanpa izin pengelola.
 

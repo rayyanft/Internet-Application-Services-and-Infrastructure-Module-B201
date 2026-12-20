@@ -1,4 +1,4 @@
-# Supplementary Web Module: Frontend Fundamentals
+# Frontend 4: DOM Interactivity, Forms, and Search
 
 The frontend is the client-facing layer executed directly on user devices. This module demonstrates how structural markup, user interaction, and accessible feedback mechanisms integrate seamlessly in browser applications.
 

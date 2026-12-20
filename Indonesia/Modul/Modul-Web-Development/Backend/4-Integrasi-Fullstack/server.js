@@ -28,18 +28,16 @@ if (countRow.total === 0) {
   insert.run("Peminjaman Perangkat Uji", "Perangkat uji mobile untuk latihan emulator/device.", 0);
 }
 
-// Izinkan request lintas-origin untuk latihan lokal.
-// Di produksi, batasi origin hanya ke domain frontend resmi (bukan "*").
+// Di produksi, ganti cors() dengan whitelist domain frontend resmi
 app.use(cors());
 app.use(express.json());
 
-// Endpoint GET /api/services dengan filter pencarian opsional (?q=...)
 app.get("/api/services", (req, res) => {
   try {
     const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
 
     if (query) {
-      // Parameterized query (?) mencegah SQL Injection.
+      // Pakai placeholder ? agar input pengguna tidak dieksekusi sebagai sintaks SQL
       const stmt = db.prepare(
         "SELECT id, name, description, is_available FROM services WHERE LOWER(name) LIKE ? OR LOWER(description) LIKE ?"
       );
@@ -57,7 +55,6 @@ app.get("/api/services", (req, res) => {
   }
 });
 
-// Endpoint GET /api/services/:id dengan validasi parameter dan status 404.
 app.get("/api/services/:id", (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id <= 0) {

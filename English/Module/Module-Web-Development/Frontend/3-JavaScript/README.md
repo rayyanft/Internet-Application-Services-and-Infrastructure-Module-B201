@@ -1,4 +1,4 @@
-# Web Module 4: JavaScript Fundamentals for the Browser
+# Frontend 3: Browser JavaScript Fundamentals
 
 JavaScript introduces dynamic behavior to web documents. While HTML organizes structural content and CSS dictates visual styling, JavaScript responds to user interactions and manipulates the Document Object Model (DOM) in real time.
 

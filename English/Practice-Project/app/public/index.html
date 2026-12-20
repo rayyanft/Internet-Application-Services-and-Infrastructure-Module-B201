@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laboratory Services &amp; Reservation Portal</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Laboratory Services &amp; Reservation Portal</h1>
+        <p class="subtitle">
+          Browse laboratory service schedules and submit visit reservations online.
+        </p>
+        <nav aria-label="Main navigation" class="nav-links">
+          <a href="#service-catalog">Service List</a>
+          <a href="#reservation-form">Request Reservation</a>
+          <a href="#reservation-history">Reservation History</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container layout-grid">
+      <section id="service-catalog" aria-labelledby="heading-catalog">
+        <h2 id="heading-catalog">Laboratory Services</h2>
+
+        <form id="filter-form" class="filter-bar">
+          <div class="field">
+            <label for="search-input">Keyword</label>
+            <input id="search-input" type="search" placeholder="Search services or topics..." />
+          </div>
+          <div class="field">
+            <label for="category-select">Category</label>
+            <select id="category-select">
+              <option value="All">All</option>
+              <option value="Practicum">Practicum</option>
+              <option value="Consultation">Consultation</option>
+              <option value="Loan">Loan</option>
+            </select>
+          </div>
+          <div class="field checkbox-field">
+            <input id="available-only" type="checkbox" />
+            <label for="available-only">Available only</label>
+          </div>
+          <button type="submit" class="btn-primary">Apply</button>
+        </form>
+
+        <p id="services-status" class="status-text" aria-live="polite">Loading services...</p>
+        <div id="service-list" class="card-grid"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section id="reservation-form" class="panel" aria-labelledby="heading-form">
+          <h2 id="heading-form">Request Reservation</h2>
+          <form id="booking-form" class="stack-form">
+            <div class="field">
+              <label for="booking-service">Service</label>
+              <select id="booking-service" required></select>
+            </div>
+            <div class="field">
+              <label for="requester-name">Requester Name (mock for practice)</label>
+              <input id="requester-name" type="text" minlength="2" maxlength="80" placeholder="Example: Alex Pratama" required />
+            </div>
+            <div class="field">
+              <label for="booking-date">Visit Date</label>
+              <input id="booking-date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="booking-notes">Short Notes (optional)</label>
+              <textarea id="booking-notes" rows="3" maxlength="250" placeholder="Example: REST API structure consultation"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Submit Reservation</button>
+            <p id="form-feedback" class="status-text" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="reservation-history" class="panel" aria-labelledby="heading-reservations">
+          <h2 id="heading-reservations">Reservation History</h2>
+          <p id="bookings-status" class="status-text" aria-live="polite">Loading reservation history...</p>
+          <ul id="booking-list" class="booking-list"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Internet Application Services Curriculum Practice Project — Sample data for learning.</p>
+      </div>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

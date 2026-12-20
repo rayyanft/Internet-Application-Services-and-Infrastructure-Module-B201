@@ -1,6 +1,6 @@
 # Frontend
 
-> **Estimasi waktu belajar:** ~10–14 jam
+Estimasi waktu belajar: ~10–14 jam
 
 Frontend adalah bagian aplikasi web yang berjalan di browser pengguna. Bagian ini menampilkan informasi, merespons interaksi, dan berkomunikasi dengan API saat membutuhkan data dari server.
 

@@ -28,6 +28,13 @@ server {
 
 In [nginx.conf](./nginx.conf), `location /` handles requests originating at the root path; `$uri` is an internal Nginx variable containing the normalized request URI, `$uri/` tests whether a corresponding directory exists, and `=404` returns an HTTP 404 Not Found error if neither is resolved. The `try_files` directive checks candidate paths sequentially.
 
+### Reverse Proxy to Backend (Express / Node.js)
+
+In addition to serving static files, Nginx is commonly used as a **reverse proxy** in front of backend services. Inside the `location /api/` block:
+- `proxy_pass http://127.0.0.1:3000;` forwards `/api/...` requests to the local Express server on port 3000.
+- `proxy_set_header Host $host;` and `X-Real-IP` pass the original host and client IP headers to the backend.
+- **Benefit:** Frontend and API share a single entry point (`http://localhost:8080`), the backend port stays bound to `127.0.0.1`, and production CORS issues are avoided.
+
 Essential terminal commands:
 - `sudo systemctl status nginx`: Inspects the active operational state of the Nginx systemd daemon service.
 - `sudo nginx -t`: Validates configuration syntax and test parses all included files; always run this before reloading to avoid bringing down active services due to typo errors.

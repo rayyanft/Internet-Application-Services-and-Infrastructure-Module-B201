@@ -1,6 +1,6 @@
 # Backend
 
-> **Estimasi waktu belajar:** ~8–10 jam
+Estimasi waktu belajar: ~8–10 jam
 
 Backend berjalan di server atau layanan terkelola. Backend memvalidasi request, menjalankan aturan aplikasi, mengakses database, lalu mengirim respons (umumnya JSON). Ini berbeda dari frontend yang berjalan di browser pengguna.
 

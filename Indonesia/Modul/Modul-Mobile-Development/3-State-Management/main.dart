@@ -11,7 +11,6 @@ class CounterApp extends StatelessWidget {
   }
 }
 
-// StatefulWidget dipakai karena angka pada layar berubah saat tombol ditekan.
 class CounterPage extends StatefulWidget {
   const CounterPage({super.key});
 
@@ -19,7 +18,7 @@ class CounterPage extends StatefulWidget {
   State<CounterPage> createState() => _CounterPageState();
 }
 
-// Objek State menyimpan nilai yang bertahan antar-render.
+// Variabel state diletakkan di kelas State agar nilainya tidak ter-reset saat build() dipanggil ulang
 class _CounterPageState extends State<CounterPage> {
   int count = 0;
 
@@ -31,11 +30,10 @@ class _CounterPageState extends State<CounterPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // Interpolasi $count memasukkan angka ke dalam teks.
             Text('Jumlah latihan: $count'),
             ElevatedButton(
-              // setState memberi tahu Flutter untuk memperbarui UI.
               onPressed: () {
+                // setState memberi tahu Flutter untuk merender ulang UI dengan nilai terbaru
                 setState(() {
                   count = count + 1;
                 });

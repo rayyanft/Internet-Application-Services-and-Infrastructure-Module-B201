@@ -1,4 +1,4 @@
-# Web Module 7: API and HTTP Fundamentals
+# Backend 3: API and HTTP Fundamentals
 
 Web APIs allow client applications and servers to communicate across networks. Frontend clients dispatch structured HTTP requests to API endpoints, and servers respond with HTTP status codes and payloads, commonly formatted as JSON.
 

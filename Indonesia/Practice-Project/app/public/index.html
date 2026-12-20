@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal Layanan &amp; Reservasi Laboratorium</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>Portal Layanan &amp; Reservasi Laboratorium</h1>
+        <p class="subtitle">
+          Cari jadwal layanan laboratorium dan ajukan reservasi kunjungan secara daring.
+        </p>
+        <nav aria-label="Navigasi utama" class="nav-links">
+          <a href="#katalog-layanan">Daftar Layanan</a>
+          <a href="#form-reservasi">Ajukan Reservasi</a>
+          <a href="#daftar-reservasi">Riwayat Reservasi</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container layout-grid">
+      <section id="katalog-layanan" aria-labelledby="heading-katalog">
+        <h2 id="heading-katalog">Daftar Layanan Laboratorium</h2>
+
+        <form id="filter-form" class="filter-bar">
+          <div class="field">
+            <label for="search-input">Kata kunci</label>
+            <input id="search-input" type="search" placeholder="Cari layanan atau topik..." />
+          </div>
+          <div class="field">
+            <label for="category-select">Kategori</label>
+            <select id="category-select">
+              <option value="Semua">Semua</option>
+              <option value="Praktikum">Praktikum</option>
+              <option value="Konsultasi">Konsultasi</option>
+              <option value="Peminjaman">Peminjaman</option>
+            </select>
+          </div>
+          <div class="field checkbox-field">
+            <input id="available-only" type="checkbox" />
+            <label for="available-only">Hanya yang tersedia</label>
+          </div>
+          <button type="submit" class="btn-primary">Terapkan</button>
+        </form>
+
+        <p id="services-status" class="status-text" aria-live="polite">Memuat daftar layanan...</p>
+        <div id="service-list" class="card-grid"></div>
+      </section>
+
+      <aside class="sidebar">
+        <section id="form-reservasi" class="panel" aria-labelledby="heading-form">
+          <h2 id="heading-form">Ajukan Reservasi</h2>
+          <form id="booking-form" class="stack-form">
+            <div class="field">
+              <label for="booking-service">Layanan</label>
+              <select id="booking-service" required></select>
+            </div>
+            <div class="field">
+              <label for="requester-name">Nama Pemohon (fiktif untuk latihan)</label>
+              <input id="requester-name" type="text" minlength="2" maxlength="80" placeholder="Contoh: Raka Pratama" required />
+            </div>
+            <div class="field">
+              <label for="booking-date">Tanggal Kunjungan</label>
+              <input id="booking-date" type="date" required />
+            </div>
+            <div class="field">
+              <label for="booking-notes">Keperluan Singkat (opsional)</label>
+              <textarea id="booking-notes" rows="3" maxlength="250" placeholder="Contoh: Konsultasi struktur REST API"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Kirim Reservasi</button>
+            <p id="form-feedback" class="status-text" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="daftar-reservasi" class="panel" aria-labelledby="heading-reservasi">
+          <h2 id="heading-reservasi">Riwayat Reservasi</h2>
+          <p id="bookings-status" class="status-text" aria-live="polite">Memuat riwayat reservasi...</p>
+          <ul id="booking-list" class="booking-list"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Proyek Praktik Kurikulum Layanan Aplikasi Internet — Data contoh untuk pembelajaran.</p>
+      </div>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

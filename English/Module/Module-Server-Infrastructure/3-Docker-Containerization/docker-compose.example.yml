@@ -1,5 +1,4 @@
-# Sample Docker Compose file running Frontend (Nginx) and Backend (Node.js) together.
-# Run with: docker compose -f docker-compose.example.yml up --build
+# Run: docker compose -f docker-compose.example.yml up --build
 services:
   frontend:
     build: .

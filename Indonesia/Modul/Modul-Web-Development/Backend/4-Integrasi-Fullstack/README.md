@@ -1,7 +1,7 @@
 # Backend 4: Integrasi Full-Stack (Frontend + CORS + Express + SQLite)
 
-> **Estimasi waktu belajar:** ~2,5–3 jam
-> **Prasyarat:** [Frontend 4](../../Frontend/4-DOM-Interactivity/README.md), [Backend 2](../2-Express-Server/README.md), [Backend 3](../3-API/README.md), dan [Database SQLite](../../Database/README.md).
+Estimasi waktu belajar: ~2,5–3 jam
+Prasyarat: [Frontend 4](../../Frontend/4-DOM-Interactivity/README.md), [Backend 2](../2-Express-Server/README.md), [Backend 3](../3-API/README.md), dan [Database SQLite](../../Database/README.md).
 
 Di modul-modul sebelumnya, Frontend, Backend, dan Database masih berjalan terpisah. Di modul ini kita **menyatukan ketiganya** menjadi satu alur *end-to-end* yang utuh: halaman HTML mengambil data dari server Express menggunakan `fetch`, dan Express membaca data tersebut dari database SQLite lokal dengan *parameterized query*.
 
@@ -32,7 +32,7 @@ flowchart LR
   Dependensi yang dipasang:
   - `express`: framework web server HTTP.
   - `cors`: menambahkan header `Access-Control-Allow-Origin` agar browser mengizinkan Frontend membaca respons API.
-  - `better-sqlite3`: driver SQLite lokal yang cepat dan mendukung *parameterized query*.
+  - `better-sqlite3`: driver SQLite lokal yang cepat dan mendukung *parameterized query*. (Jika perangkatmu mengalami kendala kompilasi C++ saat memasang `better-sqlite3` dan sudah memakai Node.js v22.5+, kamu juga bisa melihat contoh penggunaan `node:sqlite` bawaan tanpa instalasi paket eksternal di [Proyek Praktik](../../../../Practice-Project/app/server.js).)
 
 ## Langkah-Langkah Praktikum (Hands-on)
 

@@ -1,6 +1,6 @@
 # Backend
 
-> **Estimated study time:** ~8–10 hours
+Estimated study time: ~8–10 hours
 
 The Backend runs on a server or managed service. It validates requests, enforces business rules, queries databases, and returns responses (typically JSON).
 
